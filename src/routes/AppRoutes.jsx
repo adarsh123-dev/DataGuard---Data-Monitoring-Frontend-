@@ -4,6 +4,10 @@ import { useAuth } from "../context/AuthContext";
 
 import Login from "../pages/Login";
 import Register from "../pages/Register";
+import Dashboard from "../pages/Dashboard";
+import DataSources from "../pages/DataSources";
+
+import DashboardLayout from "../layouts/DashboardLayout";
 
 const ProtectedRoute = ({ children }) => {
     const { user, loading } = useAuth();
@@ -24,28 +28,43 @@ const AppRoutes = () => {
 
     return (
         <Routes>
+            {/* Public Routes */}
             <Route
                 path="/login"
-                element={user ? <Navigate to="/dashboard" replace /> : <Login />}
-            />
-
-            <Route
-                path="/register"
-                element={user ? <Navigate to="/dashboard" replace /> : <Register />}
-            />
-
-            <Route
-                path="/dashboard"
                 element={
-                    <ProtectedRoute>
-                        <div>DataGuard Dashboard Coming Soon</div>
-                    </ProtectedRoute>
+                    user ? <Navigate to="/dashboard" replace /> : <Login />
                 }
             />
 
             <Route
+                path="/register"
+                element={
+                    user ? <Navigate to="/dashboard" replace /> : <Register />
+                }
+            />
+
+            {/* Protected Dashboard Routes */}
+            <Route
+                element={
+                    <ProtectedRoute>
+                        <DashboardLayout />
+                    </ProtectedRoute>
+                }
+            >
+                <Route path="/dashboard" element={<Dashboard />} />
+
+                <Route path="/data-sources" element={<DataSources />} />
+            </Route>
+
+            {/* Default Route */}
+            <Route
                 path="*"
-                element={<Navigate to={user ? "/dashboard" : "/login"} replace />}
+                element={
+                    <Navigate
+                        to={user ? "/dashboard" : "/login"}
+                        replace
+                    />
+                }
             />
         </Routes>
     );
