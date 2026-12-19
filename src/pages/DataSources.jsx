@@ -1,19 +1,20 @@
 
 import { useState } from "react";
 import {
-    Database,
     Plus,
     Search,
-    Upload,
+    Database,
     FileSpreadsheet,
-    Server,
     Cloud,
-    MoreVertical,
-    RefreshCw
+    ArrowRight
 } from "lucide-react";
+
+import AddDataSourceModal from "../components/AddDataSourceModal";
 
 const DataSources = () => {
     const [searchTerm, setSearchTerm] = useState("");
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedType, setSelectedType] = useState("");
 
     const dataSources = [];
 
@@ -21,123 +22,114 @@ const DataSources = () => {
         source.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
+    const handleSourceSelect = (type) => {
+        setSelectedType(type);
+        setIsModalOpen(false);
+    };
+
     return (
         <div className="data-sources-page">
 
-            <div className="dashboard-heading">
+            <div className="page-heading">
                 <div>
-                    <span className="dashboard-eyebrow">DATA MANAGEMENT</span>
+                    <span className="page-eyebrow">DATA MANAGEMENT</span>
                     <h1>Data Sources</h1>
-                    <p>Connect, manage and monitor your data sources.</p>
+                    <p>
+                        Connect, manage and monitor all your data sources
+                        from one place.
+                    </p>
                 </div>
 
-                <button className="primary-action-button">
-                    <Plus size={18} />
+                <button
+                    className="primary-action-button"
+                    onClick={() => setIsModalOpen(true)}
+                >
+                    <Plus size={19} />
                     Add Data Source
                 </button>
             </div>
 
-            <div className="data-source-summary">
-                <div className="data-source-summary-icon">
-                    <Database size={24} />
+            <div className="source-summary">
+                <div className="source-summary-icon">
+                    <Database size={25} />
                 </div>
-
                 <div>
                     <span>Total Data Sources</span>
                     <h2>{dataSources.length}</h2>
                 </div>
             </div>
 
-            <div className="data-source-toolbar">
-                <div className="data-source-search">
-                    <Search size={18} />
+            <div className="source-toolbar">
+                <div className="source-search">
+                    <Search size={19} />
                     <input
-                        type="search"
+                        type="text"
                         placeholder="Search data sources..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
                 </div>
-
-                <button className="secondary-action-button">
-                    <RefreshCw size={17} />
-                    Refresh
-                </button>
             </div>
 
             {filteredSources.length > 0 ? (
-                <div className="data-source-grid">
+                <div className="source-grid">
                     {filteredSources.map((source) => (
-                        <div className="data-source-card" key={source.id}>
-                            <div className="data-source-card-header">
-                                <div className="data-source-type-icon">
-                                    <Database size={22} />
-                                </div>
-
-                                <button className="source-menu-button">
-                                    <MoreVertical size={19} />
-                                </button>
-                            </div>
-
+                        <div className="source-card" key={source.id}>
                             <h3>{source.name}</h3>
-                            <p>{source.description}</p>
+                            <p>{source.type}</p>
                         </div>
                     ))}
                 </div>
             ) : (
-                <div className="data-source-empty">
-                    <div className="data-source-empty-icon">
-                        <Database size={34} />
+                <div className="empty-sources">
+                    <div className="empty-source-icon">
+                        <Database size={36} />
                     </div>
 
-                    <h2>
-                        {searchTerm
-                            ? "No matching data sources"
-                            : "No Data Sources Connected"}
-                    </h2>
-
+                    <h2>No data sources found</h2>
                     <p>
-                        {searchTerm
-                            ? "Try another search term."
-                            : "Get started by connecting a database or uploading a CSV or Excel file."}
+                        Connect your first data source to start monitoring
+                        and improving your data quality.
                     </p>
 
-                    {!searchTerm && (
-                        <div className="data-source-options">
-                            <div className="data-source-option">
-                                <div className="source-option-icon blue">
-                                    <Server size={22} />
-                                </div>
-                                <strong>Database</strong>
-                                <span>Connect your database</span>
-                            </div>
+                    <button
+                        className="primary-action-button"
+                        onClick={() => setIsModalOpen(true)}
+                    >
+                        <Plus size={18} />
+                        Connect Your First Data Source
+                        <ArrowRight size={17} />
+                    </button>
 
-                            <div className="data-source-option">
-                                <div className="source-option-icon green">
-                                    <FileSpreadsheet size={22} />
-                                </div>
-                                <strong>CSV / Excel</strong>
-                                <span>Upload your data file</span>
-                            </div>
-
-                            <div className="data-source-option">
-                                <div className="source-option-icon purple">
-                                    <Cloud size={22} />
-                                </div>
-                                <strong>Cloud Storage</strong>
-                                <span>Connect cloud data</span>
-                            </div>
+                    <div className="supported-sources">
+                        <div>
+                            <FileSpreadsheet size={18} />
+                            <span>CSV & Excel</span>
                         </div>
-                    )}
-
-                    {!searchTerm && (
-                        <button className="primary-action-button">
-                            <Upload size={18} />
-                            Connect Your First Data Source
-                        </button>
-                    )}
+                        <div>
+                            <Database size={18} />
+                            <span>Database</span>
+                        </div>
+                        <div>
+                            <Cloud size={18} />
+                            <span>Cloud Sources</span>
+                        </div>
+                    </div>
                 </div>
             )}
+
+            {selectedType && (
+                <div className="selected-source-message">
+                    Selected source type: <strong>{selectedType}</strong>
+                </div>
+            )}
+
+            <AddDataSourceModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                onSelect={handleSourceSelect}
+            />
+
         </div>
     );
 };
