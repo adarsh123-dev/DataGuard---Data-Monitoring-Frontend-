@@ -1,3 +1,4 @@
+
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "../pages/Login";
@@ -7,6 +8,9 @@ import DataSources from "../pages/DataSources";
 import QualityScans from "../pages/QualityScans";
 import QualityScanDetails from "../pages/QualityScanDetails";
 import DataCleaning from "../pages/DataCleaning";
+import AuditLogs from "../pages/AuditLogs";
+import EmailNotifications from "../pages/EmailNotifications";
+import Settings from "../pages/Settings";
 
 import ProtectedRoute from "./ProtectedRoute";
 import DashboardLayout from "../layouts/DashboardLayout";
@@ -38,10 +42,17 @@ const AppRoutes = () => {
                     element={<QualityScanDetails />}
                 />
 
+                <Route path="/data-cleaning" element={<DataCleaning />} />
+
+                <Route path="/audit-logs" element={<AuditLogs />} />
+
                 <Route
-                    path="/data-cleaning"
-                    element={<DataCleaning />}
+                    path="/email-notifications"
+                    element={<EmailNotifications />}
                 />
+
+                <Route path="/settings" element={<Settings />} />
+
             </Route>
 
             {/* Default Route */}

@@ -6,15 +6,17 @@ import {
     ScanSearch,
     Brush,
     History,
-    Bell,
+    Mail,
     Settings,
     ShieldCheck,
     LogOut,
     X
 } from "lucide-react";
+
 import { useAuth } from "../context/AuthContext";
 
 const Sidebar = ({ isOpen, closeSidebar }) => {
+
     const { logout } = useAuth();
     const navigate = useNavigate();
 
@@ -24,7 +26,11 @@ const Sidebar = ({ isOpen, closeSidebar }) => {
         { name: "Quality Scans", path: "/quality-scans", icon: ScanSearch },
         { name: "Data Cleaning", path: "/data-cleaning", icon: Brush },
         { name: "Audit Logs", path: "/audit-logs", icon: History },
-        { name: "Notifications", path: "/notifications", icon: Bell },
+        {
+            name: "Email Notifications",
+            path: "/email-notifications",
+            icon: Mail
+        },
         { name: "Settings", path: "/settings", icon: Settings }
     ];
 
@@ -36,10 +42,14 @@ const Sidebar = ({ isOpen, closeSidebar }) => {
     return (
         <>
             {isOpen && (
-                <div className="sidebar-overlay" onClick={closeSidebar} />
+                <div
+                    className="sidebar-overlay"
+                    onClick={closeSidebar}
+                />
             )}
 
             <aside className={`sidebar ${isOpen ? "sidebar-open" : ""}`}>
+
                 <div className="sidebar-header">
                     <div className="sidebar-brand">
                         <div className="sidebar-logo">
@@ -86,6 +96,7 @@ const Sidebar = ({ isOpen, closeSidebar }) => {
                 </nav>
 
                 <div className="sidebar-bottom">
+
                     <div className="sidebar-security">
                         <ShieldCheck size={20} />
                         <div>
@@ -94,11 +105,16 @@ const Sidebar = ({ isOpen, closeSidebar }) => {
                         </div>
                     </div>
 
-                    <button className="sidebar-logout" onClick={handleLogout}>
+                    <button
+                        className="sidebar-logout"
+                        onClick={handleLogout}
+                    >
                         <LogOut size={19} />
                         <span>Sign Out</span>
                     </button>
+
                 </div>
+
             </aside>
         </>
     );
