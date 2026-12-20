@@ -1,10 +1,9 @@
-
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:8085",
+    baseURL: "https://dataguard-data-monitoring.onrender.com",
     headers: {
-        "Content-Type": "application/json",
+        "Content-Type": "application/json"
     },
     timeout: 30000,
 });
@@ -19,9 +18,7 @@ api.interceptors.request.use(
 
         return config;
     },
-    (error) => {
-        return Promise.reject(error);
-    }
+    (error) => Promise.reject(error)
 );
 
 export default api;
